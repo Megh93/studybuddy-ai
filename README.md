@@ -1,16 +1,77 @@
-# React + Vite
+# StudyBuddy AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Your study partner, always by your side.**
 
-Currently, two official plugins are available:
+A full-stack, bilingual (English and Bangla) AI study companion. It makes notes, runs quizzes, and remembers the topics you struggle with, so revision is personalized.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Ask Buddy**: chat with an AI tutor in English or Bangla, with three explanation levels (Simple, Standard, Detailed)
+- **Notes Maker**: turn any topic into a summary, key points, and short revision notes
+- **Quiz Mode**: multiple-choice quizzes with instant feedback and explanations
+- **Weak Topic Tracker**: saves topics you miss in quizzes and reminds you to review them
+- **Login**: Google sign-in or Guest mode (Guest progress is not saved)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Node.js, Express |
+| Auth | Firebase Authentication |
+| Database | Cloud Firestore (per-user security rules) |
+| AI | Google Gemini API |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How it works
+
+The React app never touches the AI key. It calls a small Express server, which adds the key from a private `.env` file and forwards the request to Gemini. The server retries automatically when the AI service is busy (503/429). Weak topics are stored per user in Firestore, and security rules let each user read and write only their own data.
+
+## Run it locally
+
+1. Clone the repo and install packages:
+
+```bash
+npm install
+cd server
+npm install
+```
+
+2. Create `.env` in the project root with your Firebase web config:
+
+```
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
+
+3. Create `server/.env` with your Gemini key:
+
+```
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash
+```
+
+4. Start the backend (in `server/`):
+
+```bash
+node index.js
+```
+
+5. Start the frontend (in the project root):
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173
+
+## Future ideas
+
+- Voice questions and spoken answers
+- Deploy online (Vercel)
+- Study streaks and progress charts
+
+Built by Maria Ahmmad.
