@@ -4,6 +4,16 @@
 
 A full-stack, bilingual (English and Bangla) AI study companion. It makes notes, runs quizzes, and remembers the topics you struggle with, so revision is personalized.
 
+## Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](screenshots/login.png) | ![Dashboard](screenshots/dashboard.png) |
+
+| Quiz | Notes |
+|---|---|
+| ![Quiz](screenshots/quiz.png) | ![Notes](screenshots/notes.png) |
+
 ## Features
 
 - **Ask Buddy**: chat with an AI tutor in English or Bangla, with three explanation levels (Simple, Standard, Detailed)
