@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mint: #BFE8D4;
+  --color-cream: #FFF8E7;
+  --color-deep: #1F5C4A;
+}
+
+body {
+  @apply bg-cream text-deep;
+}
