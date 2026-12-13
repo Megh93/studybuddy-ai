@@ -7,7 +7,10 @@ const app = express()
 app.use(cors({ origin: process.env.ALLOWED_ORIGIN || '*' }))
 app.use(express.json())
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
+const MODELS = [
+  process.env.GEMINI_MODEL || 'gemini-3.5-flash',
+  process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.6-flash',
+]
 
 const MODES = {
   simple: 'Explain like the student is 10 years old. Use very simple words and a fun everyday example.',
@@ -18,27 +21,28 @@ const MODES = {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 async function callGemini(body) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`
   let last
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': process.env.GEMINI_API_KEY,
-      },
-      body: JSON.stringify(body),
-    })
-    const data = await r.json()
-    if (r.ok) return { ok: true, data }
-    last = { ok: false, status: r.status, data }
-    // retry only on temporary errors
-    if (r.status === 503 || r.status === 429 || r.status === 500) {
-      console.log(`Gemini busy (${r.status}), retry ${attempt + 1}...`)
-      await sleep(1500 * (attempt + 1))
-      continue
+  for (const model of MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': process.env.GEMINI_API_KEY,
+        },
+        body: JSON.stringify(body),
+      })
+      const data = await r.json()
+      if (r.ok) return { ok: true, data }
+      last = { ok: false, status: r.status, data }
+      if (r.status === 503 || r.status === 429 || r.status === 500) {
+        console.log(`${model} busy (${r.status}), attempt ${attempt + 1}`)
+        await sleep(1500)
+        continue
+      }
+      break
     }
-    break
   }
   return last
 }
