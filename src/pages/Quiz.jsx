@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 import { db } from '../firebase'
 import { useAuth } from '../context/AuthContext'
+import { API_URL } from '../config'
 
 export default function Quiz() {
   const { user } = useAuth()
@@ -27,7 +28,7 @@ export default function Quiz() {
     setScore(0)
     setFinished(false)
     try {
-      const res = await fetch('http://localhost:3001/api/quiz', {
+      const res = await fetch(`${API_URL}/api/quiz`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic, count: 5 }),

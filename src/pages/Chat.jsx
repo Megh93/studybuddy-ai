@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { API_URL } from '../config'
 
 const modes = [
   { id: 'simple', label: 'Simple', hint: "Explain it like I'm 10" },
@@ -26,7 +27,7 @@ export default function Chat() {
     setInput('')
     setLoading(true)
     try {
-      const res = await fetch('http://localhost:3001/api/chat', {
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: next, mode }),
@@ -35,7 +36,10 @@ export default function Chat() {
       if (!res.ok) throw new Error(data.error)
       setMessages([...next, { role: 'assistant', text: data.text }])
     } catch (e) {
-      setMessages([...next, { role: 'assistant', text: "Oops, something went wrong. Let's try again." }])
+      setMessages([
+        ...next,
+        { role: 'assistant', text: e.message || "Oops, something went wrong. Let's try again." },
+      ])
     }
     setLoading(false)
   }

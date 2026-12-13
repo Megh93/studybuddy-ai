@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API_URL } from '../config'
 
 export default function Notes() {
   const [topic, setTopic] = useState('')
@@ -13,7 +14,7 @@ export default function Notes() {
     setError('')
     setNotes(null)
     try {
-      const res = await fetch('http://localhost:3001/api/notes', {
+      const res = await fetch(`${API_URL}/api/notes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic }),

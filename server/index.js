@@ -4,7 +4,7 @@ const express = require('express')
 const cors = require('cors')
 
 const app = express()
-app.use(cors())
+app.use(cors({ origin: process.env.ALLOWED_ORIGIN || '*' }))
 app.use(express.json())
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
@@ -42,6 +42,8 @@ async function callGemini(body) {
   }
   return last
 }
+
+app.get('/', (req, res) => res.send('StudyBuddy server is running'))
 
 app.post('/api/chat', async (req, res) => {
   try {
@@ -157,4 +159,5 @@ app.post('/api/quiz', async (req, res) => {
   }
 })
 
-app.listen(3001, () => console.log('StudyBuddy server running on http://localhost:3001'))
+const PORT = process.env.PORT || 3001
+app.listen(PORT, () => console.log('StudyBuddy server running on port ' + PORT))
