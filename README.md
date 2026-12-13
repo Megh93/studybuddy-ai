@@ -1,6 +1,10 @@
 # StudyBuddy AI
 
-**Your study partner, always by your side.**
+**Your study partner, always by your side.** 
+
+**Live demo:** https://studybuddy-ai-sage-seven.vercel.app
+
+> Note: the backend runs on a free Render instance, so the first request after a period of inactivity can take up to a minute.
 
 A full-stack, bilingual (English and Bangla) AI study companion. It makes notes, runs quizzes, and remembers the topics you struggle with, so revision is personalized.
 
