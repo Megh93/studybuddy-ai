@@ -1,10 +1,10 @@
 # StudyBuddy AI
 
-**Your study partner, always by your side.** 
+**Your study partner, always by your side.**
 
 **Live demo:** https://studybuddy-ai-sage-seven.vercel.app
 
-> Note: the backend runs on a free Render instance, so the first request after a period of inactivity can take up to a minute.
+> **Note:** the backend runs on a free Render instance that sleeps when idle, so the first request can take up to a minute. AI features use Google's free Gemini tier, which has a small daily limit. If you see "Buddy is a bit busy", please try again later.
 
 A full-stack, bilingual (English and Bangla) AI study companion. It makes notes, runs quizzes, and remembers the topics you struggle with, so revision is personalized.
 
@@ -30,15 +30,15 @@ A full-stack, bilingual (English and Bangla) AI study companion. It makes notes,
 
 | Layer | Technology |
 |---|---|
-| Frontend | React, Vite, Tailwind CSS |
-| Backend | Node.js, Express |
+| Frontend | React, Vite, Tailwind CSS (deployed on Vercel) |
+| Backend | Node.js, Express (deployed on Render) |
 | Auth | Firebase Authentication |
 | Database | Cloud Firestore (per-user security rules) |
 | AI | Google Gemini API |
 
 ## How it works
 
-The React app never touches the AI key. It calls a small Express server, which adds the key from a private `.env` file and forwards the request to Gemini. The server retries automatically when the AI service is busy (503/429). Weak topics are stored per user in Firestore, and security rules let each user read and write only their own data.
+The React app never touches the AI key. It calls a small Express server, which adds the key from a private environment variable and forwards the request to Gemini. The server retries when the AI service is busy and falls back to a second model if the first is unavailable. Weak topics are stored per user in Firestore, and security rules let each user read and write only their own data.
 
 ## Run it locally
 
@@ -85,7 +85,6 @@ Open http://localhost:5173
 ## Future ideas
 
 - Voice questions and spoken answers
-- Deploy online (Vercel)
 - Study streaks and progress charts
 
 Built by Maria Ahmmad.
