@@ -36,7 +36,8 @@ async function callGemini(body) {
       const data = await r.json()
       if (r.ok) return { ok: true, data }
       last = { ok: false, status: r.status, data }
-      if (r.status === 503 || r.status === 429 || r.status === 500) {
+      // retry only on temporary errors (not on 429 quota)
+      if (r.status === 503 || r.status === 500) {
         console.log(`${model} busy (${r.status}), attempt ${attempt + 1}`)
         await sleep(1500)
         continue
