@@ -4,7 +4,7 @@
 
 **Live demo:** https://studybuddy-ai-sage-seven.vercel.app
 
-> **Note:** the backend runs on a free Render instance that sleeps when idle, so the first request can take up to a minute. AI features use Google's free Gemini tier, which has a small daily limit. If you see "Buddy is a bit busy", please try again later.
+> **Note:** AI features use Google's free Gemini tier, which has a small daily limit. If you see "Buddy is a bit busy", please try again later.
 
 A full-stack, bilingual (English and Bangla) AI study companion. It makes notes, runs quizzes, and remembers the topics you struggle with, so revision is personalized.
 
