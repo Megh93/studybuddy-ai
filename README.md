@@ -38,7 +38,7 @@ A full-stack, bilingual (English and Bangla) AI study companion. It makes notes,
 
 ## How it works
 
-The React app never touches the AI key. It calls a small Express server, which adds the key from a private environment variable and forwards the request to Gemini. The server retries when the AI service is busy and falls back to a second model if the first is unavailable. Weak topics are stored per user in Firestore, and security rules let each user read and write only their own data.
+The React app never touches the AI key. It calls a small Express server, which adds the key from a private environment variable and forwards the request to Gemini. The server uses a fast primary model (Gemini Flash-Lite) and automatically falls back to a second model if the first is busy or out of quota. Weak topics are stored per user in Firestore, and security rules let each user read and write only their own data.
 
 ## Run it locally
 
@@ -65,7 +65,8 @@ VITE_FIREBASE_APP_ID=
 
 ```
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash
 ```
 
 4. Start the backend (in `server/`):
@@ -81,6 +82,12 @@ npm run dev
 ```
 
 Open http://localhost:5173
+
+## Deployment
+
+- Frontend: Vercel (set `VITE_API_URL` to the backend URL and the Firebase `VITE_...` variables)
+- Backend: Render (set `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`)
+- Firebase: add the Vercel domain under Authentication, Authorized domains
 
 ## Future ideas
 
